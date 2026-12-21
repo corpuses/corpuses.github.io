@@ -5,109 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Posts — Reviews & Guides</title>
 <style>
-  :root { --primary:#2563eb; --primary-dark:#1d4ed8; --accent:#f59e0b; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-  header { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; padding:18px 20px; box-shadow:0 4px 12px rgba(0,0,0,.15); }
-  .header-inner { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-  .logo { font-size:22px; font-weight:800; letter-spacing:.5px; text-decoration:none; color:#fff; }
-  nav a { color:#e0e7ff; text-decoration:none; margin-left:16px; font-size:14px; font-weight:600; }
-  nav a:hover { color:#fff; text-decoration:underline; }
-  main { max-width:860px; margin:30px auto; padding:0 16px; }
-  h1 { font-size:28px; margin:0 0 22px; }
-  .cards { display:flex; flex-direction:column; gap:28px; }
-  .card { background:var(--card); border-radius:16px; overflow:hidden; box-shadow:0 6px 20px rgba(15,23,42,.08); border:1px solid var(--border); text-decoration:none; color:inherit; display:flex; flex-direction:column; transition:transform .2s ease, box-shadow .2s ease; }
-  .card:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(37,99,235,.18); }
-  .card img { width:100%; height:320px; object-fit:cover; display:block; }
-  .card-body { padding:24px; display:flex; flex-direction:column; gap:10px; }
-  .card-title { font-size:22px; font-weight:800; margin:0; }
-  .card-desc { font-size:16px; color:var(--muted); margin:0; }
-  .card-btn { align-self:flex-start; margin-top:8px; background:var(--primary); color:#fff; padding:10px 20px; border-radius:8px; font-weight:700; font-size:14px; transition:background .2s; }
-  .card:hover .card-btn { background:var(--primary-dark); }
-  .pagination { text-align:center; margin:36px 0 20px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
-  .pagination a { display:inline-block; padding:8px 14px; border-radius:8px; background:#fff; border:1px solid var(--border); color:var(--primary); font-weight:700; text-decoration:none; }
-  .pagination a.active, .pagination a:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
-  footer { background:#0f172a; color:#cbd5e1; padding:28px 20px; margin-top:40px; text-align:center; font-size:14px; }
-  footer a { color:#93c5fd; text-decoration:none; margin:0 10px; font-weight:600; }
-  footer a:hover { text-decoration:underline; }
-  #gdpr { position:fixed; bottom:0; left:0; right:0; background:#0f172a; color:#fff; padding:16px 20px; display:none; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap; z-index:999; box-shadow:0 -4px 16px rgba(0,0,0,.25); font-size:14px; }
-  #gdpr button { background:var(--accent); color:#0f172a; border:none; padding:10px 22px; border-radius:8px; font-weight:800; cursor:pointer; font-size:14px; }
-  #gdpr button:hover { background:#d97706; color:#fff; }
-  @media (max-width:600px) { .card img { height:220px; } .card-title { font-size:19px; } }
+:root{--primary:#2563eb;--primary-dark:#1d4ed8;--accent:#f59e0b;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#475569;--border:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:18px 20px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.header-inner{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:22px;font-weight:800;text-decoration:none;color:#fff}
+nav a{color:#e0e7ff;text-decoration:none;margin-left:16px;font-size:14px;font-weight:600}
+nav a:hover{color:#fff;text-decoration:underline}
+main{max-width:860px;margin:30px auto;padding:0 16px}
+h1{font-size:28px;margin:0 0 22px}
+.cards{display:flex;flex-direction:column;gap:28px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(15,23,42,.08);border:1px solid var(--border);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(37,99,235,.18)}
+.card img{width:100%;height:320px;object-fit:cover;display:block;background:#e2e8f0}
+.card-body{padding:24px;display:flex;flex-direction:column;gap:10px}
+.card-title{font-size:22px;font-weight:800;margin:0}
+.card-desc{font-size:16px;color:var(--muted);margin:0}
+.card-btn{align-self:flex-start;margin-top:8px;background:var(--primary);color:#fff;padding:10px 20px;border-radius:8px;font-weight:700;font-size:14px}
+.card:hover .card-btn{background:var(--primary-dark)}
+.pagination{text-align:center;margin:36px 0 20px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pagination a{display:inline-block;padding:8px 14px;border-radius:8px;background:#fff;border:1px solid var(--border);color:var(--primary);font-weight:700;text-decoration:none}
+.pagination a.active,.pagination a:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+footer{background:#0f172a;color:#cbd5e1;padding:28px 20px;margin-top:40px;text-align:center;font-size:14px}
+footer a{color:#93c5fd;text-decoration:none;margin:0 10px;font-weight:600}
+#gdpr{position:fixed;bottom:0;left:0;right:0;background:#0f172a;color:#fff;padding:16px 20px;display:none;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;z-index:999;font-size:14px}
+#gdpr button{background:var(--accent);color:#0f172a;border:none;padding:10px 22px;border-radius:8px;font-weight:800;cursor:pointer}
+@media(max-width:600px){.card img{height:220px}.card-title{font-size:19px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="header-inner">
-    <a href="index.html" class="logo">PostsHub</a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms</a>
-    </nav>
-  </div>
-</header>
-<main>
-  <h1>Latest Reviews & Guides</h1>
-  <div id="cards" class="cards"></div>
-  <div id="pagination" class="pagination"></div>
-</main>
-<footer>
-  <p>© 2026 PostsHub. All rights reserved.</p>
-  <p><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a></p>
-</footer>
-<div id="gdpr">
-  <span>We use cookies to improve your experience. By continuing, you accept our Privacy Policy.</span>
-  <button onclick="acceptGDPR()">OK</button>
-</div>
+<header><div class="header-inner"><a href="index.html" class="logo">PostsHub</a><nav><a href="index.html">Home</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a></nav></div></header>
+<main><h1>Latest Reviews & Guides</h1><div id="cards" class="cards"></div><div id="pagination" class="pagination"></div></main>
+<footer><p>© 2026 PostsHub. All rights reserved.</p><p><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a></p></footer>
+<div id="gdpr"><span>We use cookies to improve your experience. By continuing, you accept our Privacy Policy.</span><button onclick="acceptGDPR()">OK</button></div>
 <script>
-const posts = [
-  {img:"https://loremflickr.com/800/450/keyboard", title:"Best Budget Mechanical Keyboard", desc:"Top reliable mechanical keyboards under $60 with durable switches and great typing feel.", link:"article1.html"},
-  {img:"https://loremflickr.com/800/450/computer,mouse", title:"Best Ergonomic Mouse", desc:"Comfortable mice designed to prevent wrist pain during long work hours.", link:"article2.html"},
-  {img:"https://loremflickr.com/800/450/monitor,desk", title:"Best Monitor Stand", desc:"Save desk space, raise your screen to eye level and improve posture.", link:"article3.html"},
-  {img:"https://loremflickr.com/800/450/desk,lamp", title:"Best LED Desk Lamp", desc:"Eye-friendly lighting with adjustable color temperature for late-night work.", link:"article4.html"},
-  {img:"https://loremflickr.com/800/450/usb,hub", title:"Best USB-C Hub", desc:"Expand your laptop ports easily with HDMI, USB 3.0 and card readers.", link:"article5.html"},
-  {img:"https://loremflickr.com/800/450/headphones", title:"Best Noise Cancelling Headphones", desc:"Quiet focus at an affordable price with long battery life.", link:"article6.html"},
-  {img:"https://loremflickr.com/800/450/office,chair", title:"Best Budget Office Chair", desc:"Supportive chairs with lumbar support without breaking the bank.", link:"article7.html"},
-  {img:"https://loremflickr.com/800/450/desk,mat", title:"Best Desk Mat", desc:"Protect your desk surface and improve mouse glide with large mats.", link:"article8.html"},
-  {img:"https://loremflickr.com/800/450/webcam", title:"Best HD Webcam", desc:"Sharp 1080p video for meetings, calls and streaming.", link:"article9.html"},
-  {img:"https://loremflickr.com/800/450/microphone", title:"Best USB Microphone", desc:"Clear audio for remote work, podcasts and gaming.", link:"article10.html"},
-  {img:"https://loremflickr.com/800/450/wireless,charger", title:"Best Wireless Charger", desc:"Fast, safe charging pads for your phone and earbuds.", link:"article11.html"},
-  {img:"https://loremflickr.com/800/450/power,bank", title:"Best Power Bank", desc:"Reliable portable batteries with fast charging for travel.", link:"article12.html"},
-  {img:"https://loremflickr.com/800/450/wifi,router", title:"Best Home Wi-Fi Router", desc:"Strong coverage for every room and multiple devices.", link:"article13.html"},
-  {img:"https://loremflickr.com/800/450/printer", title:"Best Home Printer", desc:"Low-cost ink, wireless printing and easy setup for home office.", link:"article14.html"},
-  {img:"https://loremflickr.com/800/450/cables,organizer", title:"Best Cable Organizer", desc:"Keep your desk cables tidy, organized and easy to access.", link:"article15.html"}
+const posts=[
+{img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/keyboard/800/450",title:"Best Budget Mechanical Keyboard",desc:"Top reliable mechanical keyboards under $60 with durable switches and great typing feel.",link:"article1.html"},
+{img:"https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/mouse/800/450",title:"Best Ergonomic Mouse",desc:"Comfortable mice designed to prevent wrist pain during long work hours.",link:"article2.html"},
+{img:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/monitor/800/450",title:"Best Monitor Stand",desc:"Save desk space, raise your screen to eye level and improve posture.",link:"article3.html"},
+{img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/lamp/800/450",title:"Best LED Desk Lamp",desc:"Eye-friendly lighting with adjustable color temperature for late-night work.",link:"article4.html"},
+{img:"https://images.unsplash.com/photo-1468495244123-6c6c332eeece?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/usbhub/800/450",title:"Best USB-C Hub",desc:"Expand your laptop ports easily with HDMI, USB 3.0 and card readers.",link:"article5.html"},
+{img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/headphones/800/450",title:"Best Noise Cancelling Headphones",desc:"Quiet focus at an affordable price with long battery life.",link:"article6.html"},
+{img:"https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/chair/800/450",title:"Best Budget Office Chair",desc:"Supportive chairs with lumbar support without breaking the bank.",link:"article7.html"},
+{img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/mat/800/450",title:"Best Desk Mat",desc:"Protect your desk surface and improve mouse glide with large mats.",link:"article8.html"},
+{img:"https://images.unsplash.com/photo-1587826080692-f439cd0b70da?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/webcam/800/450",title:"Best HD Webcam",desc:"Sharp 1080p video for meetings, calls and streaming.",link:"article9.html"},
+{img:"https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/microphone/800/450",title:"Best USB Microphone",desc:"Clear audio for remote work, podcasts and gaming.",link:"article10.html"},
+{img:"https://images.unsplash.com/photo-1586816879360-004f5b0c51e5?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/charger/800/450",title:"Best Wireless Charger",desc:"Fast, safe charging pads for your phone and earbuds.",link:"article11.html"},
+{img:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/powerbank/800/450",title:"Best Power Bank",desc:"Reliable portable batteries with fast charging for travel.",link:"article12.html"},
+{img:"https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/router/800/450",title:"Best Home Wi-Fi Router",desc:"Strong coverage for every room and multiple devices.",link:"article13.html"},
+{img:"https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/printer/800/450",title:"Best Home Printer",desc:"Low-cost ink, wireless printing and easy setup for home office.",link:"article14.html"},
+{img:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/cables/800/450",title:"Best Cable Organizer",desc:"Keep your desk cables tidy, organized and easy to access.",link:"article15.html"}
 ];
-const perPage = 5;
-const totalPages = Math.ceil(posts.length / perPage);
-const params = new URLSearchParams(window.location.search);
-let page = parseInt(params.get("page")) || 1;
-if (page < 1) page = 1;
-if (page > totalPages) page = totalPages;
-const start = (page - 1) * perPage;
-const slice = posts.slice(start, start + perPage);
-document.getElementById("cards").innerHTML = slice.map(p => `
-  <a class="card" href="${p.link}">
-    <img src="${p.img}" alt="${p.title}">
-    <div class="card-body">
-      <h2 class="card-title">${p.title}</h2>
-      <p class="card-desc">${p.desc}</p>
-      <span class="card-btn">Read Full Article →</span>
-    </div>
-  </a>
-`).join("");
-let nav = "";
-for (let i = 1; i <= totalPages; i++) {
-  nav += `<a href="?page=${i}" class="${i === page ? 'active' : ''}">${i}</a>`;
-}
-if (page < totalPages) nav += `<a href="?page=${page + 1}">&gt;&gt;</a>`;
-document.getElementById("pagination").innerHTML = nav;
-if (!localStorage.getItem("gdpr_ok")) document.getElementById("gdpr").style.display = "flex";
-function acceptGDPR() {
-  localStorage.setItem("gdpr_ok", "1");
-  document.getElementById("gdpr").style.display = "none";
-}
+const perPage=5,totalPages=Math.ceil(posts.length/perPage),params=new URLSearchParams(location.search);
+let page=parseInt(params.get("page"))||1;if(page<1)page=1;if(page>totalPages)page=totalPages;
+const slice=posts.slice((page-1)*perPage,page*perPage);
+document.getElementById("cards").innerHTML=slice.map(p=>`<a class="card" href="${p.link}"><img src="${p.img}" onerror="this.onerror=null;this.src='${p.fb}'" alt="${p.title}"><div class="card-body"><h2 class="card-title">${p.title}</h2><p class="card-desc">${p.desc}</p><span class="card-btn">Read Full Article →</span></div></a>`).join("");
+let nav="";for(let i=1;i<=totalPages;i++)nav+=`<a href="?page=${i}" class="${i===page?'active':''}">${i}</a>`;
+if(page<totalPages)nav+=`<a href="?page=${page+1}">&gt;&gt;</a>`;
+document.getElementById("pagination").innerHTML=nav;
+if(!localStorage.getItem("gdpr_ok"))document.getElementById("gdpr").style.display="flex";
+function acceptGDPR(){localStorage.setItem("gdpr_ok","1");document.getElementById("gdpr").style.display="none"}
 </script>
 </body>
 </html>
