@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — PostsHub</title>
+<style>
+  :root { --primary:#2563eb; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  header { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; padding:18px 20px; }
+  .header-inner { max-width:860px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .logo { font-size:22px; font-weight:800; text-decoration:none; color:#fff; }
+  nav a { color:#e0e7ff; text-decoration:none; margin-left:16px; font-size:14px; font-weight:600; }
+  main { max-width:860px; margin:30px auto; padding:0 16px; }
+  .box { background:var(--card); padding:28px; border-radius:16px; border:1px solid var(--border); box-shadow:0 6px 20px rgba(15,23,42,.06); }
+  h1 { margin-top:0; }
+  label { display:block; font-weight:700; margin:14px 0 6px; font-size:14px; }
+  input, textarea { width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; font-size:15px; font-family:inherit; }
+  textarea { min-height:130px; }
+  button { margin-top:18px; background:var(--primary); color:#fff; border:none; padding:12px 22px; border-radius:8px; font-weight:700; cursor:pointer; font-size:15px; }
+  button:hover { background:#1d4ed8; }
+  #msg { margin-top:14px; font-weight:600; }
+  footer { background:#0f172a; color:#cbd5e1; padding:28px 20px; margin-top:40px; text-align:center; font-size:14px; }
+  footer a { color:#93c5fd; text-decoration:none; margin:0 10px; font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">PostsHub</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="box">
+    <h1>Contact Us</h1>
+    <p>Have a question or feedback? Send us a message below.</p>
+    <form id="contactForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Your Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required></textarea>
+
+      <button type="submit">Send Message</button>
+      <div id="msg"></div>
+    </form>
+  </div>
+</main>
+<footer>
+  <p>© 2026 PostsHub. All rights reserved.</p>
+  <p><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a></p>
+</footer>
+
+<script>
+const target = atob("bW9jaGFyaWphZ2Fub0BnbWFpbC5jb20=");
+
+document.getElementById("contactForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const msg = document.getElementById("msg");
+  msg.textContent = "Sending...";
+  msg.style.color = "#475569";
+
+  const data = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    message: document.getElementById("message").value,
+    _subject: "New message from PostsHub contact form"
+  };
+
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/" + target, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    });
+    if (res.ok) {
+      msg.textContent = "Message sent successfully!";
+      msg.style.color = "#16a34a";
+      this.reset();
+    } else {
+      msg.textContent = "Error sending message. Try again.";
+      msg.style.color = "#dc2626";
+    }
+  } catch (err) {
+    msg.textContent = "Error sending message. Try again.";
+    msg.style.color = "#dc2626";
+  }
+});
+</script>
+</body>
+</html>
