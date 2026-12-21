@@ -20,7 +20,6 @@
   textarea { min-height:130px; }
   button { margin-top:18px; background:var(--primary); color:#fff; border:none; padding:12px 22px; border-radius:8px; font-weight:700; cursor:pointer; font-size:15px; }
   button:hover { background:#1d4ed8; }
-  #msg { margin-top:14px; font-weight:600; }
   footer { background:#0f172a; color:#cbd5e1; padding:28px 20px; margin-top:40px; text-align:center; font-size:14px; }
   footer a { color:#93c5fd; text-decoration:none; margin:0 10px; font-weight:600; }
 </style>
@@ -41,7 +40,11 @@
   <div class="box">
     <h1>Contact Us</h1>
     <p>Have a question or feedback? Send us a message below.</p>
-    <form id="contactForm">
+    <form action="https://formsubmit.co/mocharijagano@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New message from PostsHub contact form">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://corpuses.github.io/posts/contact.html?sent=true">
+
       <label for="name">Name</label>
       <input type="text" id="name" name="name" required>
 
@@ -52,7 +55,6 @@
       <textarea id="message" name="message" required></textarea>
 
       <button type="submit">Send Message</button>
-      <div id="msg"></div>
     </form>
   </div>
 </main>
@@ -62,40 +64,12 @@
 </footer>
 
 <script>
-const target = atob("bW9jaGFyaWphZ2Fub0BnbWFpbC5jb20=");
-
-document.getElementById("contactForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-  const msg = document.getElementById("msg");
-  msg.textContent = "Sending...";
-  msg.style.color = "#475569";
-
-  const data = {
-    name: document.getElementById("name").value,
-    email: document.getElementById("email").value,
-    message: document.getElementById("message").value,
-    _subject: "New message from PostsHub contact form"
-  };
-
-  try {
-    const res = await fetch("https://formsubmit.co/ajax/" + target, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(data)
-    });
-    if (res.ok) {
-      msg.textContent = "Message sent successfully!";
-      msg.style.color = "#16a34a";
-      this.reset();
-    } else {
-      msg.textContent = "Error sending message. Try again.";
-      msg.style.color = "#dc2626";
-    }
-  } catch (err) {
-    msg.textContent = "Error sending message. Try again.";
-    msg.style.color = "#dc2626";
+  if (window.location.search.includes('sent=true')) {
+    const msg = document.createElement('p');
+    msg.textContent = '✅ Message sent successfully!';
+    msg.style.cssText = 'color: #16a34a; font-weight: bold; margin-top: 15px;';
+    document.getElementById('contactForm').after(msg);
   }
-});
 </script>
 </body>
 </html>
