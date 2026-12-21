@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact — PostsHub</title>
 <style>
-  :root { --primary:#2563eb; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; }
+  :root { --primary:#2563eb; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --border:#e2e8f0; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
   header { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; padding:18px 20px; }
@@ -40,19 +40,19 @@
   <div class="box">
     <h1>Contact Us</h1>
     <p>Have a question or feedback? Send us a message below.</p>
-    <form action="https://formsubmit.co/mocharijagano@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New message from PostsHub contact form">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://corpuses.github.io/posts/contact.html?sent=true">
+    <form action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="871eaeb6-8358-484d-9ea2-2c0b8eed7a08">
+      <input type="hidden" name="subject" value="New message from PostsHub contact form">
+      <input type="hidden" name="redirect" value="https://corpuses.github.io/posts/contact.html?sent=true">
 
       <label for="name">Name</label>
-      <input type="text" id="name" name="name" required>
+      <input type="text" name="name" required>
 
       <label for="email">Your Email</label>
-      <input type="email" id="email" name="email" required>
+      <input type="email" name="email" required>
 
       <label for="message">Message</label>
-      <textarea id="message" name="message" required></textarea>
+      <textarea name="message" required></textarea>
 
       <button type="submit">Send Message</button>
     </form>
@@ -68,7 +68,7 @@
     const msg = document.createElement('p');
     msg.textContent = '✅ Message sent successfully!';
     msg.style.cssText = 'color: #16a34a; font-weight: bold; margin-top: 15px;';
-    document.getElementById('contactForm').after(msg);
+    document.querySelector('form').after(msg);
   }
 </script>
 </body>
