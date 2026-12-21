@@ -67,5 +67,48 @@ document.getElementById("pagination").innerHTML=nav;
 if(!localStorage.getItem("gdpr_ok"))document.getElementById("gdpr").style.display="flex";
 function acceptGDPR(){localStorage.setItem("gdpr_ok","1");document.getElementById("gdpr").style.display="none"}
 </script>
+
+
+
+  <!-- CARTE AFFILIÉE SOVRN / WALMART -->
+<style>
+.card-aff{position:relative;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ef4444,#f59e0b,#2563eb) border-box;animation:affPulse 3s ease-in-out infinite}
+.card-aff::before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:affShine 3.8s ease-in-out infinite;pointer-events:none;z-index:1}
+.card-aff .card-img-wrap{position:relative;overflow:hidden}
+.card-aff img{transition:transform .4s ease}
+.card-aff:hover img{transform:scale(1.06)}
+.card-aff .aff-badge{position:absolute;top:14px;left:14px;z-index:2;font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#ef4444,#f59e0b);padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(239,68,68,.45);animation:affBadge 1.8s ease-in-out infinite}
+.card-aff .aff-disc{font-size:10px;color:#64748b;margin-top:4px}
+.card-aff .card-btn{background:linear-gradient(135deg,#ef4444,#f59e0b);animation:affBtn 1.8s ease-in-out infinite}
+.card-aff:hover .card-btn{background:linear-gradient(135deg,#dc2626,#d97706)}
+@keyframes affShine{0%{left:-120%}55%{left:130%}100%{left:130%}}
+@keyframes affPulse{0%,100%{box-shadow:0 6px 20px rgba(239,68,68,.15)}50%{box-shadow:0 12px 30px rgba(239,68,68,.35)}}
+@keyframes affBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes affBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.card-aff,.card-aff *{animation:none!important}}
+</style>
+<script>
+(function(){
+  var aff=`
+<a class="card card-aff" href="https://sovrn.co/4on2aff" target="_blank" rel="sponsored nofollow noopener">
+  <div class="card-img-wrap">
+    <span class="aff-badge">✨ Sélection Noël</span>
+    <img src="https://i5.walmartimages.com/seo/Costway-9-FT-Pre-Lit-Flocked-Cedar-Christmas-Tree-Hinged-White_32de8402-f40a-4f1a-bfe7-4dac92c4edce.290569db68aa34ac8222791e28eb975c.jpeg?odnHeight=573&odnWidth=573&odnBg=FFFFFF" onerror="this.onerror=null;this.src='https://picsum.photos/seed/christmastree/800/450'" alt="Sapin de Noël 9 FT Pre-Lit Flocked Cedar">
+  </div>
+  <div class="card-body">
+    <h2 class="card-title">Sapin de Noël 9 FT Pre-Lit Flocked Cedar</h2>
+    <p class="card-desc">Hinged White — idée déco féérique pour les fêtes de fin d'année.</p>
+    <span class="card-btn">Voir l'offre →</span>
+    <span class="aff-disc">Lien affilié · commission possible</span>
+  </div>
+</a>`;
+  function inject(){
+    var c=document.getElementById('cards');
+    if(c && !document.querySelector('.card-aff')) c.insertAdjacentHTML('afterbegin', aff);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', inject);
+  else inject();
+})();
+</script>
 </body>
 </html>
