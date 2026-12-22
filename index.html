@@ -36,12 +36,19 @@ footer a{color:#93c5fd;text-decoration:none;margin:0 10px;font-weight:600}
 /* Share */
 .share-row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .share-row .sh-label{font-size:12px;color:#64748b;font-weight:600;margin-right:2px}
-.share-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#fff;text-decoration:none;font-size:13px;font-weight:800;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 10px rgba(15,23,42,.15);cursor:pointer;border:0}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#fff;text-decoration:none;font-size:12px;font-weight:800;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 10px rgba(15,23,42,.15);cursor:pointer;border:0}
 .share-btn:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 8px 16px rgba(15,23,42,.25)}
 .sh-fb{background:#1877f2}
 .sh-x{background:#0f172a}
 .sh-wa{background:#25D366}
 .sh-tg{background:#0088cc}
+.sh-pi{background:#e60023}
+.sh-rd{background:#ff4500}
+.sh-li{background:#0a66c2}
+.sh-em{background:#334155}
+.sh-tt{background:#000}
+.sh-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.sh-yt{background:#ff0000}
 .sh-cp{background:#64748b}
 
 /* Carte affiliée */
@@ -93,6 +100,13 @@ function shareHTML(title,url){
   <a class="share-btn sh-x" href="https://twitter.com/intent/tweet?url=${u}&text=${t}" target="_blank" rel="noopener" aria-label="X">𝕏</a>
   <a class="share-btn sh-wa" href="https://wa.me/?text=${encodeURIComponent(title+' '+url)}" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
   <a class="share-btn sh-tg" href="https://t.me/share/url?url=${u}&text=${t}" target="_blank" rel="noopener" aria-label="Telegram">TG</a>
+  <a class="share-btn sh-pi" href="https://pinterest.com/pin/create/button/?url=${u}&description=${t}" target="_blank" rel="noopener" aria-label="Pinterest">P</a>
+  <a class="share-btn sh-rd" href="https://www.reddit.com/submit?url=${u}&title=${t}" target="_blank" rel="noopener" aria-label="Reddit">R</a>
+  <a class="share-btn sh-li" href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+  <a class="share-btn sh-em" href="mailto:?subject=${t}&body=${u}" aria-label="Email">✉</a>
+  <a class="share-btn sh-tt" href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+  <a class="share-btn sh-ig" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+  <a class="share-btn sh-yt" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
   <button class="share-btn sh-cp" data-url="${url}" aria-label="Copy link">🔗</button></div>`;
 }
 
@@ -114,7 +128,10 @@ const perPage=5,totalPages=Math.ceil(posts.length/perPage),params=new URLSearchP
 let page=parseInt(params.get("page"))||1;if(page<1)page=1;if(page>totalPages)page=totalPages;
 const slice=posts.slice((page-1)*perPage,page*perPage);
 
-let html=`<div class="card-item">${affCard}${shareHTML("Costway 9 FT Pre-Lit Flocked Cedar Christmas Tree Hinged White","https://sovrn.co/4on2aff")}</div>`;
+/* Ad partage -> site d'abord */
+let html=`<div class="card-item">${affCard}${shareHTML("Costway 9 FT Pre-Lit Flocked Cedar Christmas Tree Hinged White","https://corpuses.github.io/")}</div>`;
+
+/* Autres cartes -> leur page article */
 html+=slice.map(p=>{
   const abs=new URL(p.link,location.href).href;
   return `<div class="card-item"><a class="card" href="${p.link}"><img src="${p.img}" onerror="this.onerror=null;this.src='${p.fb}'" alt="${p.title}"><div class="card-body"><h2 class="card-title">${p.title}</h2><p class="card-desc">${p.desc}</p><span class="card-btn">Read Full Article →</span></div></a>${shareHTML(p.title,abs)}</div>`;
