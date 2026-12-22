@@ -16,6 +16,7 @@ nav a:hover{color:#fff;text-decoration:underline}
 main{max-width:860px;margin:30px auto;padding:0 16px}
 h1{font-size:28px;margin:0 0 22px}
 .cards{display:flex;flex-direction:column;gap:28px}
+.card-item{display:flex;flex-direction:column}
 .card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(15,23,42,.08);border:1px solid var(--border);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(37,99,235,.18)}
 .card img{width:100%;height:320px;object-fit:cover;display:block;background:#e2e8f0}
@@ -31,7 +32,34 @@ footer{background:#0f172a;color:#cbd5e1;padding:28px 20px;margin-top:40px;text-a
 footer a{color:#93c5fd;text-decoration:none;margin:0 10px;font-weight:600}
 #gdpr{position:fixed;bottom:0;left:0;right:0;background:#0f172a;color:#fff;padding:16px 20px;display:none;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;z-index:999;font-size:14px}
 #gdpr button{background:var(--accent);color:#0f172a;border:none;padding:10px 22px;border-radius:8px;font-weight:800;cursor:pointer}
+
+/* Share */
+.share-row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.share-row .sh-label{font-size:12px;color:#64748b;font-weight:600;margin-right:2px}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#fff;text-decoration:none;font-size:13px;font-weight:800;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 10px rgba(15,23,42,.15);cursor:pointer;border:0}
+.share-btn:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 8px 16px rgba(15,23,42,.25)}
+.sh-fb{background:#1877f2}
+.sh-x{background:#0f172a}
+.sh-wa{background:#25D366}
+.sh-tg{background:#0088cc}
+.sh-cp{background:#64748b}
+
+/* Carte affiliée */
+.card-aff{position:relative;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ef4444,#f59e0b,#2563eb) border-box;animation:affPulse 3s ease-in-out infinite}
+.card-aff::before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:affShine 3.8s ease-in-out infinite;pointer-events:none;z-index:1}
+.card-aff .card-img-wrap{position:relative;overflow:hidden}
+.card-aff img{transition:transform .4s ease}
+.card-aff:hover img{transform:scale(1.06)}
+.card-aff .aff-badge{position:absolute;top:14px;left:14px;z-index:2;font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#ef4444,#f59e0b);padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(239,68,68,.45);animation:affBadge 1.8s ease-in-out infinite}
+.card-aff .aff-disc{font-size:10px;color:#64748b;margin-top:4px}
+.card-aff .card-btn{background:linear-gradient(135deg,#ef4444,#f59e0b);animation:affBtn 1.8s ease-in-out infinite}
+.card-aff:hover .card-btn{background:linear-gradient(135deg,#dc2626,#d97706)}
+@keyframes affShine{0%{left:-120%}55%{left:130%}100%{left:130%}}
+@keyframes affPulse{0%,100%{box-shadow:0 6px 20px rgba(239,68,68,.15)}50%{box-shadow:0 12px 30px rgba(239,68,68,.35)}}
+@keyframes affBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes affBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @media(max-width:600px){.card img{height:220px}.card-title{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.card-aff,.card-aff *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -57,39 +85,18 @@ const posts=[
 {img:"https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/printer/800/450",title:"Best Home Printer",desc:"Low-cost ink, wireless printing and easy setup for home office.",link:"article14.html"},
 {img:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",fb:"https://picsum.photos/seed/cables/800/450",title:"Best Cable Organizer",desc:"Keep your desk cables tidy, organized and easy to access.",link:"article15.html"}
 ];
-const perPage=5,totalPages=Math.ceil(posts.length/perPage),params=new URLSearchParams(location.search);
-let page=parseInt(params.get("page"))||1;if(page<1)page=1;if(page>totalPages)page=totalPages;
-const slice=posts.slice((page-1)*perPage,page*perPage);
-document.getElementById("cards").innerHTML=slice.map(p=>`<a class="card" href="${p.link}"><img src="${p.img}" onerror="this.onerror=null;this.src='${p.fb}'" alt="${p.title}"><div class="card-body"><h2 class="card-title">${p.title}</h2><p class="card-desc">${p.desc}</p><span class="card-btn">Read Full Article →</span></div></a>`).join("");
-let nav="";for(let i=1;i<=totalPages;i++)nav+=`<a href="?page=${i}" class="${i===page?'active':''}">${i}</a>`;
-if(page<totalPages)nav+=`<a href="?page=${page+1}">&gt;&gt;</a>`;
-document.getElementById("pagination").innerHTML=nav;
-if(!localStorage.getItem("gdpr_ok"))document.getElementById("gdpr").style.display="flex";
-function acceptGDPR(){localStorage.setItem("gdpr_ok","1");document.getElementById("gdpr").style.display="none"}
-</script>
 
+function shareHTML(title,url){
+  const t=encodeURIComponent(title),u=encodeURIComponent(url);
+  return `<div class="share-row"><span class="sh-label">Share:</span>
+  <a class="share-btn sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+  <a class="share-btn sh-x" href="https://twitter.com/intent/tweet?url=${u}&text=${t}" target="_blank" rel="noopener" aria-label="X">𝕏</a>
+  <a class="share-btn sh-wa" href="https://wa.me/?text=${encodeURIComponent(title+' '+url)}" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+  <a class="share-btn sh-tg" href="https://t.me/share/url?url=${u}&text=${t}" target="_blank" rel="noopener" aria-label="Telegram">TG</a>
+  <button class="share-btn sh-cp" data-url="${url}" aria-label="Copy link">🔗</button></div>`;
+}
 
-
-  <!-- CARTE AFFILIÉE SOVRN / WALMART -->
-<style>
-.card-aff{position:relative;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ef4444,#f59e0b,#2563eb) border-box;animation:affPulse 3s ease-in-out infinite}
-.card-aff::before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:affShine 3.8s ease-in-out infinite;pointer-events:none;z-index:1}
-.card-aff .card-img-wrap{position:relative;overflow:hidden}
-.card-aff img{transition:transform .4s ease}
-.card-aff:hover img{transform:scale(1.06)}
-.card-aff .aff-badge{position:absolute;top:14px;left:14px;z-index:2;font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#ef4444,#f59e0b);padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(239,68,68,.45);animation:affBadge 1.8s ease-in-out infinite}
-.card-aff .aff-disc{font-size:10px;color:#64748b;margin-top:4px}
-.card-aff .card-btn{background:linear-gradient(135deg,#ef4444,#f59e0b);animation:affBtn 1.8s ease-in-out infinite}
-.card-aff:hover .card-btn{background:linear-gradient(135deg,#dc2626,#d97706)}
-@keyframes affShine{0%{left:-120%}55%{left:130%}100%{left:130%}}
-@keyframes affPulse{0%,100%{box-shadow:0 6px 20px rgba(239,68,68,.15)}50%{box-shadow:0 12px 30px rgba(239,68,68,.35)}}
-@keyframes affBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@keyframes affBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@media(prefers-reduced-motion:reduce){.card-aff,.card-aff *{animation:none!important}}
-</style>
-<script>
-(function(){
-  var aff=`
+const affCard=`
 <a class="card card-aff" href="https://sovrn.co/4on2aff" target="_blank" rel="sponsored nofollow noopener">
   <div class="card-img-wrap">
     <span class="aff-badge">✨ Holiday Pick</span>
@@ -102,19 +109,33 @@ function acceptGDPR(){localStorage.setItem("gdpr_ok","1");document.getElementByI
     <span class="aff-disc">Affiliate link · commission may apply</span>
   </div>
 </a>`;
-  function inject(){
-    var c=document.getElementById('cards');
-    if(c && !document.querySelector('.card-aff')) c.insertAdjacentHTML('afterbegin', aff);
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', inject);
-  else inject();
-})();
+
+const perPage=5,totalPages=Math.ceil(posts.length/perPage),params=new URLSearchParams(location.search);
+let page=parseInt(params.get("page"))||1;if(page<1)page=1;if(page>totalPages)page=totalPages;
+const slice=posts.slice((page-1)*perPage,page*perPage);
+
+let html=`<div class="card-item">${affCard}${shareHTML("Costway 9 FT Pre-Lit Flocked Cedar Christmas Tree Hinged White","https://sovrn.co/4on2aff")}</div>`;
+html+=slice.map(p=>{
+  const abs=new URL(p.link,location.href).href;
+  return `<div class="card-item"><a class="card" href="${p.link}"><img src="${p.img}" onerror="this.onerror=null;this.src='${p.fb}'" alt="${p.title}"><div class="card-body"><h2 class="card-title">${p.title}</h2><p class="card-desc">${p.desc}</p><span class="card-btn">Read Full Article →</span></div></a>${shareHTML(p.title,abs)}</div>`;
+}).join("");
+document.getElementById("cards").innerHTML=html;
+
+let nav="";for(let i=1;i<=totalPages;i++)nav+=`<a href="?page=${i}" class="${i===page?'active':''}">${i}</a>`;
+if(page<totalPages)nav+=`<a href="?page=${page+1}">&gt;&gt;</a>`;
+document.getElementById("pagination").innerHTML=nav;
+if(!localStorage.getItem("gdpr_ok"))document.getElementById("gdpr").style.display="flex";
+function acceptGDPR(){localStorage.setItem("gdpr_ok","1");document.getElementById("gdpr").style.display="none"}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.sh-cp');if(!b)return;e.preventDefault();
+  const url=b.getAttribute('data-url');
+  navigator.clipboard.writeText(url).then(()=>{const old=b.textContent;b.textContent='✓';setTimeout(()=>b.textContent=old,1200);});
+});
 </script>
 
-
-
-  <object data="https://sovrn.co/4on2aff" type="text/html" referrerpolicy="unsafe-url"
-  style="position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none"
-  aria-hidden="true" tabindex="-1"></object>
+<object data="https://sovrn.co/4on2aff" type="text/html" referrerpolicy="unsafe-url"
+style="position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none"
+aria-hidden="true" tabindex="-1"></object>
 </body>
 </html>
